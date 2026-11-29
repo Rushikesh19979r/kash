@@ -1,128 +1,598 @@
-<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ffb6d2" />
-  <title>For Kash ❤️</title>
-  <style>
-    * { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Little Love Story ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    padding: 18px 12px 35px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff9aaf, #ffc3a0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.container {
+    width: 100%;
+    max-width: 460px;
+    margin: auto;
+    text-align: center;
+}
+
+.card {
+    background: rgba(255,255,255,0.96);
+    padding: 25px 18px;
+    border-radius: 23px;
+    box-shadow: 0 12px 35px rgba(120,0,50,0.2);
+}
+
+h1 {
+    color: #df2867;
+    font-size: clamp(23px, 6vw, 30px);
+    margin: 8px 0 12px;
+}
+
+p {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.heart {
+    font-size: 40px;
+    animation: heartbeat 1.4s infinite;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 12px 23px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 9px 4px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.primary-btn {
+    color: white;
+    background: linear-gradient(135deg, #e91e63, #ff6090);
+    box-shadow: 0 5px 14px rgba(233,30,99,0.25);
+}
+
+.secondary-btn {
+    color: #e91e63;
+    background: #ffe3ec;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.screen {
+    display: none;
+    animation: fadeIn 0.6s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Photo section */
+
+.photo-card {
+    padding: 12px;
+}
+
+.photo-title {
+    margin: 8px 0 14px;
+}
+
+.photo-wrapper {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #fce4ec;
+}
+
+.photo-wrapper img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Speech bubble above each person's head */
+
+.speech-bubble {
+    position: absolute;
+    top: 27%;
+    max-width: 46%;
+    padding: 8px 11px;
+    border-radius: 15px;
+    font-size: clamp(11px, 3vw, 14px);
+    font-weight: 600;
+    line-height: 1.35;
+    color: #593044;
+    background: white;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: scale(0.7);
+    transition: all 0.35s ease;
+    z-index: 3;
+    overflow-wrap: anywhere;
+}
+
+.speech-bubble.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.speech-bubble.him {
+    left: 43%;
+    border-bottom-left-radius: 3px;
+}
+
+.speech-bubble.her {
+    left: 58%;
+    border-bottom-right-radius: 3px;
+}
+
+/* Conversation area */
+
+.conversation-heading {
+    margin: 20px 0 5px;
+    color: #df2867;
+    font-size: 21px;
+}
+
+.conversation-list {
+    margin-top: 18px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    max-width: 85%;
+    padding: 10px 13px;
+    border-radius: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+    animation: fadeIn 0.4s ease;
+}
+
+.message.him {
+    align-self: flex-start;
+    background: #ffe0eb;
+    color: #8c2450;
+    border-bottom-left-radius: 4px;
+}
+
+.message.her {
+    align-self: flex-end;
+    background: #f5e4ff;
+    color: #65377c;
+    border-bottom-right-radius: 4px;
+}
+
+.sender {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    opacity: 0.7;
+    margin-bottom: 3px;
+}
+
+#nextBtn {
+    min-width: 165px;
+}
+
+.final-note {
+    display: none;
+    color: #d81b60;
+    font-size: 17px;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+.floating {
+    position: fixed;
+    top: -35px;
+    z-index: 20;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 480px) {
     body {
-      margin: 0;
-      min-height: 100vh;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      padding: 22px;
-      font-family: Georgia, 'Segoe UI', sans-serif;
-      text-align: center;
-      color: #7d234b;
-      background: radial-gradient(circle at top, #fff5fa 0%, #ffd9e9 48%, #f8aeca 100%);
+        padding: 12px 9px 25px;
+        align-items: flex-start;
     }
+
+    .container {
+        max-width: 390px;
+    }
+
     .card {
-      position: relative;
-      z-index: 2;
-      width: min(100%, 520px);
-      padding: clamp(28px, 7vw, 48px) 24px;
-      border: 1px solid rgba(255,255,255,.8);
-      border-radius: 30px;
-      background: rgba(255,255,255,.72);
-      box-shadow: 0 20px 60px rgba(174, 47, 104, .18);
-      backdrop-filter: blur(10px);
+        padding: 20px 14px;
+        border-radius: 19px;
     }
-    .eyebrow { margin: 0 0 10px; font: 600 13px 'Segoe UI', sans-serif; letter-spacing: 3px; text-transform: uppercase; color: #c34d7d; }
-    h1 { margin: 0 0 14px; color: #c52e70; font-size: clamp(36px, 9vw, 54px); }
-    .intro { margin: 0 auto 26px; max-width: 360px; font: 17px/1.7 'Segoe UI', sans-serif; }
+
+    p {
+        font-size: 14px;
+    }
+
     button {
-      border: 0;
-      border-radius: 999px;
-      padding: 16px 27px;
-      color: white;
-      background: linear-gradient(135deg, #ed5794, #c52e70);
-      box-shadow: 0 9px 24px rgba(197, 46, 112, .28);
-      font: 700 16px 'Segoe UI', sans-serif;
-      cursor: pointer;
-      transition: transform .2s, box-shadow .2s;
+        font-size: 14px;
+        padding: 11px 19px;
     }
-    button:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 13px 28px rgba(197,46,112,.35); }
-    button:focus-visible { outline: 3px solid #8d2454; outline-offset: 4px; }
-    #loveMessage { display: none; margin-top: 30px; animation: reveal .9s ease both; }
-    #loveMessage h2 { margin: 0 0 12px; color: #c52e70; font-size: clamp(25px, 6vw, 34px); }
-    #loveMessage p { margin: 0; font: 18px/1.8 'Segoe UI', sans-serif; }
-    .signature { margin-top: 20px; color: #c52e70; font-size: 22px; }
-    .hint { margin: 24px 0 0; color: #a64a70; font: 13px 'Segoe UI', sans-serif; }
-    .floaty {
-      position: fixed;
-      z-index: 1;
-      bottom: -55px;
-      left: 0;
-      pointer-events: none;
-      user-select: none;
-      animation: driftUp var(--duration) linear forwards;
-      filter: drop-shadow(0 3px 5px rgba(194, 55, 112, .15));
+
+    .photo-card {
+        padding: 9px;
     }
-    @keyframes driftUp {
-      0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(.75); opacity: 0; }
-      12% { opacity: 1; }
-      100% { transform: translate3d(var(--drift), -115vh, 0) rotate(var(--spin)) scale(1.2); opacity: 0; }
+
+    .speech-bubble {
+        padding: 6px 8px;
     }
-    @keyframes reveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
-    }
-  </style>
+}
+</style>
 </head>
+
 <body>
-  <main class="card">
-    <p class="eyebrow">A little surprise made with love</p>
-    <h1>Hey, Kash! 💗</h1>
-    <p class="intro">I have a tiny surprise for you.<br />Ready to make a little magic? ✨</p>
-    <button id="surpriseButton" type="button">Tap for your surprise 💝</button>
 
-    <section id="loveMessage" aria-live="polite">
-      <h2>For you, Kash 🌷</h2>
-      <p>You are my favourite person.<br />If I could choose again,<br />I would still choose you. ❤️</p>
-      <div class="signature">Always you. Always us. 💞</div>
+<div class="container">
+
+    <!-- HOME SCREEN -->
+    <section class="card screen active" id="homeScreen">
+
+        <div class="heart">❤️</div>
+
+        <h1>Our Little Love Story</h1>
+
+        <p>
+            Some moments become memories,
+            and some people become our favourite part of life.
+        </p>
+
+        <p>
+            I have something special for us, Kash. 🥰
+        </p>
+
+        <button class="primary-btn" onclick="showPhoto()">
+            See our conversation 💌
+        </button>
+
     </section>
-    <p class="hint">P.S. You make my world a little more beautiful.</p>
-  </main>
 
-  <script>
-    const button = document.getElementById('surpriseButton');
-    const message = document.getElementById('loveMessage');
-    const decorations = ['💗', '💕', '💖', '💘', '🌸', '🌷', '🌹', '✨', '💫', '🩷'];
-    let showerStarted = false;
-    let showerTimer;
 
-    function createFloatingDecoration() {
-      const item = document.createElement('span');
-      item.className = 'floaty';
-      item.setAttribute('aria-hidden', 'true');
-      item.textContent = decorations[Math.floor(Math.random() * decorations.length)];
-      item.style.left = `${Math.random() * 100}vw`;
-      item.style.fontSize = `${17 + Math.random() * 25}px`;
-      item.style.setProperty('--duration', `${5 + Math.random() * 5}s`);
-      item.style.setProperty('--drift', `${Math.round(Math.random() * 150 - 75)}px`);
-      item.style.setProperty('--spin', `${Math.round(Math.random() * 180 - 90)}deg`);
-      document.body.appendChild(item);
-      item.addEventListener('animationend', () => item.remove(), { once: true });
+    <!-- PHOTO SCREEN -->
+    <section class="card screen photo-card" id="photoScreen">
+
+        <h1 class="photo-title">Us, Together ❤️</h1>
+
+        <p>
+            One picture, a thousand memories...
+        </p>
+
+        <div class="photo-wrapper" id="photoWrapper">
+
+            <!-- Upload your photo to GitHub as our-photo.jpg -->
+            <img
+                src="our-photo.jpg.jpeg"
+                alt="Our special picture"
+                id="couplePhoto"
+            >
+
+            <div class="speech-bubble" id="speechBubble"></div>
+
+        </div>
+
+        <button
+            class="primary-btn"
+            id="startBtn"
+            onclick="startConversation()"
+        >
+            Start conversation ❤️
+        </button>
+
+        <div id="conversationArea" style="display:none;">
+
+            <h2 class="conversation-heading">
+                Our little chat 💕
+            </h2>
+
+            <p id="progressText">A little conversation between us...</p>
+
+            <div class="conversation-list" id="conversationList"></div>
+
+            <button
+                class="primary-btn"
+                id="nextBtn"
+                onclick="nextMessage()"
+            >
+                Next message 💬
+            </button>
+
+            <div class="final-note" id="finalNote">
+                And this is just the beginning... ❤️
+                <br>
+                More memories, more smiles, forever together. 💍
+            </div>
+
+            <button
+                class="secondary-btn"
+                id="replayBtn"
+                style="display:none;"
+                onclick="replayConversation()"
+            >
+                Replay our conversation ↻
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+/* Screen navigation */
+
+function showPhoto() {
+    document.getElementById("homeScreen").classList.remove("active");
+    document.getElementById("photoScreen").classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+/* Our conversation: 8 messages */
+
+const messages = [
+    {
+        person: "him",
+        name: "Me ❤️",
+        text: "Hi..."
+    },
+    {
+        person: "her",
+        name: "Kash 🥰",
+        text: "Hii 😊"
+    },
+    {
+        person: "him",
+        name: "Me ❤️",
+        text: "You know something? You look really beautiful in this picture. ❤️"
+    },
+    {
+        person: "her",
+        name: "Kash 🥰",
+        text: "Only in this picture? 😏"
+    },
+    {
+        person: "him",
+        name: "Me ❤️",
+        text: "Nooo! You look beautiful every single time I see you. ❤️"
+    },
+    {
+        person: "her",
+        name: "Kash 🥰",
+        text: "Haha! Someone is being extra romantic today. 🙈"
+    },
+    {
+        person: "him",
+        name: "Me ❤️",
+        text: "What can I do? My favourite person makes me like this. 😘"
+    },
+    {
+        person: "her",
+        name: "Kash 🥰",
+        text: "Then promise you'll keep making me smile like this. ❤️"
+    }
+];
+
+let currentMessage = 0;
+
+
+/* Start conversation */
+
+function startConversation() {
+
+    document.getElementById("startBtn").style.display = "none";
+
+    document.getElementById("conversationArea").style.display = "block";
+
+    currentMessage = 0;
+
+    nextMessage();
+
+    document.getElementById("conversationArea").scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+}
+
+
+/* Show next message */
+
+function nextMessage() {
+
+    if (currentMessage >= messages.length) {
+        return;
     }
 
-    button.addEventListener('click', () => {
-      message.style.display = 'block';
-      button.textContent = 'You are my favourite, Kash ❤️';
-      if (showerStarted) return;
-      showerStarted = true;
+    const msg = messages[currentMessage];
 
-      // A first burst, followed by a gentle continuous shower.
-      for (let i = 0; i < 35; i++) {
-        setTimeout(createFloatingDecoration, i * 95);
-      }
-      showerTimer = setInterval(createFloatingDecoration, 320);
+    const bubble = document.getElementById("speechBubble");
+
+    // Show message above the correct person's head
+    bubble.className = "speech-bubble " + msg.person;
+    bubble.textContent = msg.text;
+
+    // Restart bubble animation
+    bubble.classList.remove("show");
+
+    void bubble.offsetWidth;
+
+    bubble.classList.add("show");
+
+    // Add message to conversation below the photo
+    const messageDiv = document.createElement("div");
+
+    messageDiv.className = "message " + msg.person;
+
+    messageDiv.innerHTML =
+        '<span class="sender">' + msg.name + '</span>' +
+        escapeHTML(msg.text);
+
+    document.getElementById("conversationList").appendChild(messageDiv);
+
+    currentMessage++;
+
+    document.getElementById("progressText").textContent =
+        "Message " + currentMessage + " of " + messages.length + " 💌";
+
+    if (currentMessage === messages.length) {
+
+        document.getElementById("nextBtn").style.display = "none";
+
+        document.getElementById("finalNote").style.display = "block";
+
+        document.getElementById("replayBtn").style.display = "inline-block";
+
+        startHeartRain();
+
+    }
+}
+
+
+/* Safely display text */
+
+function escapeHTML(text) {
+    return text.replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
     });
+}
 
-    // Keep the timer reference available in case you later add a pause button.
-    window.addEventListener('pagehide', () => clearInterval(showerTimer));
-  </script>
+
+/* Replay conversation */
+
+function replayConversation() {
+
+    currentMessage = 0;
+
+    document.getElementById("conversationList").innerHTML = "";
+
+    document.getElementById("speechBubble").className = "speech-bubble";
+
+    document.getElementById("speechBubble").textContent = "";
+
+    document.getElementById("progressText").textContent =
+        "A little conversation between us...";
+
+    document.getElementById("nextBtn").style.display = "inline-block";
+
+    document.getElementById("finalNote").style.display = "none";
+
+    document.getElementById("replayBtn").style.display = "none";
+
+    nextMessage();
+}
+
+
+/* Floating hearts */
+
+function startHeartRain() {
+
+    const emojis = ["❤️", "💕", "💖", "🌹", "🌸", "💗", "✨"];
+
+    let count = 0;
+
+    const interval = setInterval(function() {
+
+        const item = document.createElement("div");
+
+        item.className = "floating";
+
+        item.textContent =
+            emojis[Math.floor(Math.random() * emojis.length)];
+
+        item.style.left = Math.random() * 100 + "vw";
+
+        item.style.fontSize = (18 + Math.random() * 20) + "px";
+
+        item.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+        document.body.appendChild(item);
+
+        setTimeout(function() {
+            item.remove();
+        }, 6500);
+
+        count++;
+
+        if (count >= 35) {
+            clearInterval(interval);
+        }
+
+    }, 180);
+}
+
+</script>
+
 </body>
 </html>
